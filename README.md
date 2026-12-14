@@ -4,7 +4,13 @@
 
 ## 体验前端
 
-在浏览器打开 [frontend/site/index.html](frontend/site/index.html)，点击「体验样例行程」。样例模式使用内置数据，可直接查看交通卡片、住宿确认和行程清单。
+GitHub 上的 HTML 文件链接会显示源码。克隆或下载项目后，在项目根目录运行以下命令启动本机预览。
+
+~~~powershell
+python -m http.server 8765 --bind 127.0.0.1 --directory frontend/site
+~~~
+
+保持终端运行，打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)，点击「体验样例行程」。样例使用内置数据，可查看交通卡片、住宿确认和行程清单，无需配置后端或 API Key。
 
 ## 启动后端
 
