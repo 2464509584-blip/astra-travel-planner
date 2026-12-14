@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用对话规划旅行、选择交通与住宿，并查看每日行程。">
+  <title>知行旅行助手 · KnowGo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="工作区导航">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">知</span><div><strong>KnowGo</strong><small>知行旅行助手</small></div></div>
+      <button id="new-trip" class="new-trip" type="button"><span aria-hidden="true">＋</span> 新建行程</button>
+      <div class="history-area">
+        <h2>我的对话</h2>
+        <div id="history" class="history"><p>登录后查看历史对话</p></div>
+      </div>
+      <button id="demo-toggle" class="demo-toggle" type="button">体验样例行程</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span id="current-title">旅行规划</span>
+        <div class="account"><span id="mode-label" hidden>样例模式</span><button id="account" class="secondary" type="button">登录 / 注册</button></div>
+      </header>
+      <div class="content">
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">下一站，去哪儿？</h1>
+          <p>聊聊你的想法，一起安排交通、住宿和每天的路线。</p>
+        </section>
+
+        <div class="columns">
+          <section class="panel chat-panel" aria-labelledby="chat-heading">
+            <header class="panel-header"><h2 id="chat-heading">旅行对话</h2><span id="progress" role="status"></span></header>
+            <div id="chat" class="chat" role="region" aria-label="聊天消息" tabindex="0">
+              <div class="welcome"><span class="avatar" aria-hidden="true">知</span><div><strong>你好，我是知行</strong><p>告诉我你想去哪儿，或填写右侧表单开始规划。</p></div></div>
+            </div>
+            <div class="composer">
+              <p id="notice" class="notice" role="status" hidden></p>
+              <div class="quick-actions" aria-label="快捷回复">
+                <button id="confirm-step" type="button" class="chip" hidden>确认这一步</button>
+              </div>
+              <form id="message-form">
+                <textarea id="message" rows="2" maxlength="4000" placeholder="例如：想从上海出发，周末去杭州走走" aria-label="输入旅行需求" required></textarea>
+                <button class="primary" type="submit">发送</button>
+              </form>
+            </div>
+          </section>
+
+          <aside class="tools-column" aria-label="规划工具">
+            <section class="panel trip-panel" aria-labelledby="form-heading">
+              <header class="panel-header"><h2 id="form-heading">规划表单</h2></header>
+              <form id="trip-form">
+                <label>出发城市<input name="departure_city" placeholder="例如：上海" required maxlength="100"></label>
+                <label>目的地<input name="destination" placeholder="多个城市用顿号分隔" maxlength="200"></label>
+                <div class="field-pair">
+                  <label>出发日期<input name="departure_date" type="date" required></label>
+                  <label>旅行天数<input name="travel_days" type="number" min="1" step="1" value="2" required></label>
+                </div>
+                <fieldset>
+                  <legend>交通方式</legend>
+                  <div class="transport">
+                    <label><input name="transport" type="radio" value="train" checked><span>高铁</span></label>
+                    <label><input name="transport" type="radio" value="flight"><span>航班</span></label>
+                    <label><input name="transport" type="radio" value="driving"><span>自驾</span></label>
+                  </div>
+                </fieldset>
+                <label class="check"><input name="auto_confirm" type="checkbox"> 由 AI 自动确认</label>
+                <button class="primary" type="submit">开始规划</button>
+              </form>
+            </section>
+            <section class="panel itinerary-panel" aria-labelledby="itinerary-heading">
+              <header class="panel-header"><h2 id="itinerary-heading">行程清单</h2></header>
+              <div class="itinerary-summary">
+                <p id="plan-status" role="status">生成后的每日安排会出现在这里。</p>
+                <button id="open-plan" class="secondary" type="button" hidden>查看行程清单</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-heading">
+    <header class="dialog-header"><h2 id="auth-heading">登录知行</h2><button type="button" class="close" data-close="auth-dialog" aria-label="关闭">×</button></header>
+    <form id="auth-form">
+      <label>用户名<input name="username" autocomplete="username" maxlength="50" required></label>
+      <label id="email-field" hidden>邮箱<input name="email" type="email" autocomplete="email"></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="auth-error" class="notice" role="alert" hidden></p>
+      <button id="auth-submit" class="primary" type="submit">登录</button>
+      <button id="auth-mode" class="text-button" type="button">创建账号</button>
+    </form>
+  </dialog>
+
+  <dialog id="plan-dialog" class="plan-dialog" aria-labelledby="plan-heading">
+    <header class="dialog-header"><h2 id="plan-heading">行程清单</h2><button type="button" class="close" data-close="plan-dialog" aria-label="关闭">×</button></header>
+    <div id="plan-content" class="plan-content"></div>
+  </dialog>
+</body>
+</html>
+
