@@ -37,3 +37,7 @@ docker compose --env-file .env.test exec api uv run --no-sync python -c 'import 
 uv sync --frozen
 uv run --no-sync python tests/offline/run_offline.py registry train_manual submit_train hotel_manual hotel_auto
 ```
+
+## 开源许可证
+
+项目代码采用 [MIT 许可证](LICENSE)。演示中的西湖封面图经授权用于展示，图片的再分发授权请向权利方确认。
