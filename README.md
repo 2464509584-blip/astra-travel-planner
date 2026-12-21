@@ -4,6 +4,8 @@
 
 ## 体验前端
 
+[打开在线演示](https://2464509584-blip.github.io/astra-travel-planner/)，点击「体验样例行程」，即可试用交通和住宿选择，并查看逐日安排。
+
 GitHub 上的 HTML 文件链接会显示源码。克隆或下载项目后，在项目根目录运行以下命令启动本机预览。
 
 ~~~powershell
